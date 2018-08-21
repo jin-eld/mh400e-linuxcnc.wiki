@@ -4,7 +4,8 @@
 The aim of this component is to implement a LinuxCNC component to control the 18 speed gearbox of a 1986 MAHO MH400E CNC machine.
 
 ## The Existing Phillips 432 implementation
-The Phillips 432 NC controller was built with various processors, the cheapest and weakest of which was an Intel 8088. This is what powered mine. As such the Phillips 432 would fault out if the G Code file included a spindle spped which was not supported. Give the vastly improved processing power of any machine runnin LinuxCNC, this limitation is not necessary. In this comp, all sppeds below 80rpm (except zero, see below) will be interpreted as 80rpm. All speed between 80 and 4000 will be mapped to the nearest available gearbox speed, and any speed <4000 will be set as 4000rpm.
+The Phillips 432 NC controller was built with various processors, the cheapest and weakest of which was an Intel 8088. This is what powered mine. As such the Phillips 432 would fault out if the G Code file included a spindle spped which was not supported. Give the vastly improved processing power of any machine runnin LinuxCNC, this limitation is not necessary. 
+***open request in the LINUXCNC Forum to confire this***In this comp, all speeds below 80rpm (except zero, see below) will be interpreted as 80rpm. All speed between 80 and 4000 will be mapped to the nearest available gearbox speed, and any speed <4000 will be set as 4000rpm.
 
 If spindle speed 0 was commanded, the control would set the gearbox into neutral. This is a useful safety feature if static tooling such as a touch probe is fitted in the spindle, and will be retained in this comp. 
 
