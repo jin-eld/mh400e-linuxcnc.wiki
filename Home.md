@@ -7,7 +7,7 @@ The aim of this component is to implement a LinuxCNC component to control the 18
 The Phillips 432 NC controller was built with various processors, the cheapest and weakest of which was an Intel 8088. This is what powered mine. As such the Phillips 432 would fault out if the G Code file included a spindle speed which was not supported. Give the vastly improved processing power of any machine running LinuxCNC, this limitation is not necessary. 
 [***Open request to confirm this***](https://forum.linuxcnc.org/12-milling/33035-retrofitting-a-1986-maho-mh400e?start=440#116416)
 
-_In this comp, all speeds below 80rpm (except zero, see below) will be interpreted as 80rpm. All speed between 80 and 4000 will be mapped to the nearest available gearbox speed, and any speed <4000 will be set as 4000rpm._
+_In this comp, all speeds below 80rpm (except zero, see below) will be interpreted as 80rpm. All speed between 80 and 4000 will be mapped to the nearest available gearbox speed, and any speed >4000 will be set as 4000rpm._
 
 If spindle speed 0 was commanded, the control would set the gearbox into neutral. This is a useful safety feature if static tooling such as a touch probe is fitted in the spindle, and will be retained in this comp. 
 
