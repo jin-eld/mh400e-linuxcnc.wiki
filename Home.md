@@ -5,7 +5,7 @@ The aim of this component is to implement a LinuxCNC component to control the 18
 
 ## Gearbox:
 There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back grear:
-[Gear schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400ESpindlespeeds.gif)
+![Gear schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400ESpindlespeeds.gif)
 The gearbox has three shifters, each powered by a 24VDC  motor. A total of 8 relays are involved in actuating the shifter motors, with feedback to the controller through 15 micro switches activated by cams. The mechanical and electrical function of all three shifters is the same. During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears .  Links (LH), Rechts (RH) , Mitte (Mid),  Links vorabschaltung (LH Premature stop) and Links-Mitte (LH-MID)  are the five cams of on transmission stage . 
 Links-Mitte (LH-MID)  is to tell the controller to go right or left to get to the middle gear. This is the switch which if you start in wrong direction the motor does not have enough power to lock the gear in. Also it is important for the timing that the gear motor starts with the right direction from the main spindle turning. 
 
