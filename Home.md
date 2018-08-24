@@ -3,6 +3,13 @@
 ## Introduction:
 The aim of this component is to implement a LinuxCNC component to control the 18 speed gearbox of a 1986 MAHO MH400E CNC machine.
 
+## Gearbox:
+The gearbox has three shifters, each powered by a 24VDC  motor. A total of 8 relays are involved in actuating the shifter motors, with feedback to the controller through 15 micro switches activated by cams. The mechanical and electrical function of all three shifters is the same. During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears .  Links (LH), Rechts (RH) , Mitte (Mid),  Links vorabschaltung (LH Premature stop) and Links-Mitte (LH-MID)  are the five cams of on transmission stage . 
+Links-Mitte (LH-MID)  is to tell the controller to go right or left to get to the middle gear. This is the switch which if you start in wrong direction the motor does not have enough power to lock the gear in. Also it is important for the timing that the gear motor starts with the right direction from the main spindle turning. 
+
+Note: Links vorabschaltung (LH Premature stop) is to slow down the motor when close to the middle gear so is not overshoot, it only works if 11k3 is enabled, so if we want to go to the middle gear we must enable the 11k3 to slow down the motor right before reaching the middle. This switch is not input into the LinuxCNC controller. 
+
+
 ## The existing Phillips 432 implementation
 The Phillips 432 NC controller was built with various processors, the cheapest and weakest of which was an Intel 8088. This is what powered mine. As such the Phillips 432 would fault out if the G Code file included a spindle speed which was not supported. Give the vastly improved processing power of any machine running LinuxCNC, this limitation is not necessary. 
 [***Open request to confirm this***](https://forum.linuxcnc.org/12-milling/33035-retrofitting-a-1986-maho-mh400e?start=440#116416)
