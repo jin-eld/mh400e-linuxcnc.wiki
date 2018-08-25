@@ -5,7 +5,10 @@ The aim of this component is to implement a LinuxCNC component to control the 18
 
 ## Gearbox:
 There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back gear.
+
 [Here is a video demonstrating the gearchange from 80 to 4000rpm](https://youtu.be/zk7aIwUx-aI)
+
+[And a second video showing it stepping through all the gear ratios.](https://youtu.be/FnpPUbspe24)
 
 ![The gear shifters](https://forum.linuxcnc.org/media/kunena/attachments/2917/P9090003.JPG)
 MAHO color coded the gear positions. 
