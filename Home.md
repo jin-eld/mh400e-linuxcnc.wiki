@@ -8,6 +8,11 @@ There are eighteen speeds, set through a three speed input shifter, a three spee
 [Here is a video demonstrating the gearchange from 80 to 4000rpm](https://youtu.be/zk7aIwUx-aI)
 
 ![The gear shifters](https://forum.linuxcnc.org/media/kunena/attachments/2917/P9090003.JPG)
+MAHO color coded the gear positions. 
+- On the Input and Mid stages, the mid position  is blue. The fully clockwise position, which MAHO called left hand, is red, while the fully counterclockwise or RH  position is yellow.
+- On the Reducer/backgear stage, the CW or LH position is grey, while the counter clockwise or RH position is green. There is also a neutral position, which is marked in blue. 
+This color scheme is also used to make the feedback switch logic chart below more legible.
+
 ![Gear schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400ESpindlespeeds.gif)
 The gearbox has three shifters, each powered by a 24VDC  motor.
 ![Shifter schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400EGearboxshifterpower.gif)
