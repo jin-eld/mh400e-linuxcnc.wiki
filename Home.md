@@ -5,6 +5,7 @@ The aim of this component is to implement a LinuxCNC component to control the 18
 
 ## Gearbox:
 There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back grear:
+![The gear shifters](https://forum.linuxcnc.org/media/kunena/attachments/2917/P9090003.JPG)
 ![Gear schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400ESpindlespeeds.gif)
 The gearbox has three shifters, each powered by a 24VDC  motor.
 ![Shifter schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400EGearboxshifterpower.gif)
