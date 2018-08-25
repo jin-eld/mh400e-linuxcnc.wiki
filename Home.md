@@ -57,6 +57,7 @@ For the move from 100 to 125 rpm, again only the input shaft is involved. We mov
 
 Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to acheive the commanded speed.
 
+## OUTPUT0 - MOTOR_MID_POS 
 *** Note there is also the OUTPUT0 - MOTOR_MID_POS which has to be commanded under certain conditions, but I still need to research what those conditions were.***
 
 
