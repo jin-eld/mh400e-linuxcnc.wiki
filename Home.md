@@ -4,7 +4,9 @@
 The aim of this component is to implement a LinuxCNC component to control the 18 speed gearbox of a 1986 MAHO MH400E CNC machine.
 
 ## Gearbox:
-There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back gear:
+There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back gear.
+![Here is a video demonstrating the gearchange from 80 to 4000rpm](https://youtu.be/zk7aIwUx-aI)
+
 ![The gear shifters](https://forum.linuxcnc.org/media/kunena/attachments/2917/P9090003.JPG)
 ![Gear schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400ESpindlespeeds.gif)
 The gearbox has three shifters, each powered by a 24VDC  motor.
