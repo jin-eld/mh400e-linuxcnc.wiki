@@ -46,12 +46,11 @@ A:
 Short answer: No.
 
 Long answer:
-Lets look at the progress through the first four gearbox speeds. At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios:
-![Explanation when the gearbox needs the reverse direction pin enabled.](https://forum.linuxcnc.org/media/kunena/attachments/2917/ExplainCWvrsCCW.gif)
-
+Lets look at the progress through the first three gearbox speeds. At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios:
 ...the input and mid shafts are at the poistion Blue = Input_Center = 0010, while the reducer or output shaft is in the position Grey = Input_LH + Input_LH_Center = 1001.
 
 When the gear box moves from 80rpm to 100RPM, it only needs to move the input shaft, from BLUE (0010) to the RED= Input_LH + Input_LH_Center= 1001 position. We are defining this as a clockwise (CW) move, as that is what the physical shaft rotation is:
+![Use of Output 4](https://forum.linuxcnc.org/media/kunena/attachments/2917/Output4logic.jpg)
 Note: in case this assumption is backwards, please comment this clockwise/ counterclockwise (CW/CCW) well in the code, so it will be easy to reverse if the assumption is wrong. 
 
 For the move from 100 to 125 rpm, again only the input shaft is involved. We move from RED= Input_LH + Input_LH_Center= 1001, to YELLOW = Input_RH = 0100, so the direction of rotation will need to be reversed, to go back past blue to yellow.So for this move, we need to energise OUTPUT4 = REVERSE_DIR before energising OUTPUT3.
