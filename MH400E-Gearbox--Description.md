@@ -1,6 +1,4 @@
-# MH400E Gearbox Description
-
-## Gearbox:
+## MH400E Gearbox:
 There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back gear.
 
 [Here is a video demonstrating the gearchange from 80 to 4000rpm](https://youtu.be/zk7aIwUx-aI)
