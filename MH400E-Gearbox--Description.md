@@ -1,0 +1,64 @@
+# MH400E Gearbox Description
+
+## Gearbox:
+There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back gear.
+
+[Here is a video demonstrating the gearchange from 80 to 4000rpm](https://youtu.be/zk7aIwUx-aI)
+
+[And a second video showing it stepping through all the gear ratios.](https://youtu.be/FnpPUbspe24)
+
+![The gear shifters](https://forum.linuxcnc.org/media/kunena/attachments/2917/P9090003.JPG)
+MAHO color coded the gear positions. 
+- On the Input and Mid stages, the mid position  is blue. The fully clockwise position, which MAHO called left hand, is red, while the fully counterclockwise or RH  position is yellow.
+- On the Reducer/backgear stage, the CW or LH position is grey, while the counter clockwise or RH position is green. There is also a neutral position, which is marked in blue. 
+This color scheme is also used to make the feedback switch logic chart below more legible.
+
+![Gear schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400ESpindlespeeds.gif)
+The gearbox has three shifters, each powered by a 24VDC  motor.
+![Shifter schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400EGearboxshifterpower.gif)
+A total of 8 relays are involved in actuating the shifter motors, 
+![Realy Schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400EGearboxrelays.gif)
+...with feedback to the controller through 15 micro switches activated by cams. 
+![The feedback cams](https://forum.linuxcnc.org/media/kunena/attachments/2917/P9090004.JPG)
+![Feedback logic diagram](https://forum.linuxcnc.org/media/kunena/attachments/2917/Gearboxcontrolchangepositions.gif)
+![Feeedback schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400EGearboxfeedbackswitches.gif)
+The mechanical and electrical function of all three shifters is the same. During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears .  Links (LH), Rechts (RH) , Mitte (Mid),  Links vorabschaltung (LH Premature stop) and Links-Mitte (LH-MID)  are the five cams of on transmission stage . 
+Links-Mitte (LH-MID)  is to tell the controller to go right or left to get to the middle gear. This is the switch which if you start in wrong direction the motor does not have enough power to lock the gear in. Also it is important for the timing that the gear motor starts with the right direction from the main spindle turning. 
+
+Note: Links vorabschaltung (LH Premature stop) is to slow down the motor when close to the middle gear so is not overshoot, it only works if 11k3 is enabled, so if we want to go to the middle gear we must enable the 11k3 to slow down the motor right before reaching the middle. This switch is not input into the LinuxCNC controller. 
+
+
+## The existing Phillips 432 implementation
+The Phillips 432 NC controller was built with various processors, the cheapest and weakest of which was an Intel 8088. This is what powered mine. As such the Phillips 432 would fault out if the G Code file included a spindle speed which was not supported. Give the vastly improved processing power of any machine running LinuxCNC, this limitation is not necessary. 
+[***Open request to confirm this***](https://forum.linuxcnc.org/12-milling/33035-retrofitting-a-1986-maho-mh400e?start=440#116416)
+
+_In this comp, all speeds below 80rpm (except zero, see below) will be interpreted as 80rpm. All speed between 80 and 4000 will be mapped to the nearest available gearbox speed, and any speed >4000 will be set as 4000rpm._
+
+If spindle speed 0 was commanded, the control would set the gearbox into neutral. This is a useful safety feature if static tooling such as a touch probe is fitted in the spindle, and will be retained in this comp. 
+
+## LinuxCNC Integration
+This component is called through the machine.HAL entry, and will be run with the Servo thread (1kHz in my implementation).
+
+## OUTPUT4 - REVERSE DIRECTION
+Q:Can I always assume that in relation to where I am now, going into a higher gear is always CW and going into a lower gear is always CCW?
+
+A: 
+Short answer: No.
+
+Long answer:
+Lets look at the progress through the first three gearbox speeds. At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios:
+...the input and mid shafts are at the poistion Blue = Input_Center = 0010, while the reducer or output shaft is in the position Grey = Input_LH + Input_LH_Center = 1001.
+
+When the gear box moves from 80rpm to 100RPM, it only needs to move the input shaft, from BLUE (0010) to the RED= Input_LH + Input_LH_Center= 1001 position. We are defining this as a clockwise (CW) move, as that is what the physical shaft rotation is:
+![Use of Output 4](https://forum.linuxcnc.org/media/kunena/attachments/2917/Output4logic.jpg)
+Note: in case this assumption is backwards, please comment this clockwise/ counterclockwise (CW/CCW) well in the code, so it will be easy to reverse if the assumption is wrong. 
+
+For the move from 100 to 125 rpm, again only the input shaft is involved. We move from RED= Input_LH + Input_LH_Center= 1001, to YELLOW = Input_RH = 0100, so the direction of rotation will need to be reversed, to go back past blue to yellow.So for this move, we need to energise OUTPUT4 = REVERSE_DIR before energising OUTPUT3.
+
+Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to acheive the commanded speed.
+
+## OUTPUT0 - MOTOR_MID_POS 
+*** Note there is also the OUTPUT0 - MOTOR_MID_POS which has to be commanded under certain conditions, but I still need to research what those conditions were.***
+
+
+
