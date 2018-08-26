@@ -1,4 +1,3 @@
-# MH400E Gearbox Simulation
 ## Introduction
 
 The mh400e_gearbox_sim.comp is an attempt to aid development by providing a simulation of the MH400E gearbox. This is not only practical for remote development without immediate access to the real hardware, but also lowers risk of damaging the machine, allowing to pretest some features of the "real" component in a simulated environment.
