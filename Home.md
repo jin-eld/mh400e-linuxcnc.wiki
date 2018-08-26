@@ -1,4 +1,4 @@
-# MAHO MH400E LINUXCNC Gearbox Control Component Specification
+# MAHO MH400E LinuxCNC Gearbox Control Component Specification
 
 ## Introduction:
 The aim of this component is to implement a LinuxCNC component to control the 18 speed gearbox of a 1986 MAHO MH400E CNC machine.
@@ -39,7 +39,7 @@ _In this comp, all speeds below 80rpm (except zero, see below) will be interpret
 
 If spindle speed 0 was commanded, the control would set the gearbox into neutral. This is a useful safety feature if static tooling such as a touch probe is fitted in the spindle, and will be retained in this comp. 
 
-## LINUXCNC Integration
+## LinuxCNC Integration
 This component is called through the machine.HAL entry, and will be run with the Servo thread (1kHz in my implementation).
 
 ## OUTPUT4 - REVERSE DIRECTION
