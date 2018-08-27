@@ -12,7 +12,7 @@ The "Desired spindle speed" slider on the component side is not yet operational,
 
 A PyVCP based UI is provided, allowing to control both, the simulated and the "real" components. For clarification a blue line splits the simulator side (on the left) and the "real" component side (on the right) in the screenshot.
 
-![PyVCP simulation UI overview](https://github.com/jin-eld/mh400e-linuxcnc/blob/master/doc/images/mh400e_sim_ui_overview.png)
+![PyVCP simulation UI overview](https://raw.githubusercontent.com/wiki/jin-eld/mh400e-linuxcnc/images/mh400e_sim_ui_overview.png)
 
 The UI will change in the course of development depending on what needs to be tested and simulated. 
 The connection between the two components is provided by the `mh400e_gearbox_sim.hal` file, which also takes care of loading these components, setting up a thread and adding functions for testing.
