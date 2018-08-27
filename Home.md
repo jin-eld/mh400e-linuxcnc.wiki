@@ -7,6 +7,6 @@ The project is at its very beginning, so there is nothing usable yet.
 
 Currently we are putting together a specification and determining constraints and requirements for the implementation.
 
-Facts about the hardware are currently being gathered [here](https://github.com/jin-eld/mh400e-linuxcnc/wiki/MH400E-Gearbox--Description)
+Facts about the hardware are currently being gathered [here](https://github.com/jin-eld/mh400e-linuxcnc/wiki/MH400E-Gearbox--Description).
 
 We are also working on a [simulation](https://github.com/jin-eld/mh400e-linuxcnc/wiki/MH400E-Gearbox-Simulation) with the goal to aid development tasks.
