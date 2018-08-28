@@ -45,28 +45,29 @@ Short answer: No.
 
 Long answer:
 Lets look at the progress through the first three gearbox speeds. At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios:
-...the input and mid shafts are at the poistion Blue = Input_Center = 0010, while the reducer or output shaft is in the position Grey = Input_LH + Input_LH_Center = 1001.
+...the input and mid shafts are at the position Blue = Input_Center = 0010, while the reducer or output shaft is in the position Grey = Input_LH + Input_LH_Center = 1001.
 
 When the gear box moves from 80rpm to 100RPM, it only needs to move the input shaft, from BLUE (0010) to the RED= Input_LH + Input_LH_Center= 1001 position. We are defining this as a clockwise (CW) move, as that is what the physical shaft rotation is:
 ![Use of Output 4](https://forum.linuxcnc.org/media/kunena/attachments/2917/Output4logic.jpg)
 Note: in case this assumption is backwards, please comment this clockwise/ counterclockwise (CW/CCW) well in the code, so it will be easy to reverse if the assumption is wrong. 
 
-For the move from 100 to 125 rpm, again only the input shaft is involved. We move from RED= Input_LH + Input_LH_Center= 1001, to YELLOW = Input_RH = 0100, so the direction of rotation will need to be reversed, to go back past blue to yellow.So for this move, we need to energise OUTPUT4 = REVERSE_DIR before energising OUTPUT3.
+For the move from 100 to 125 rpm, again only the input shaft is involved. We move from RED= Input_LH + Input_LH_Center= 1001, to YELLOW = Input_RH = 0100, so the direction of rotation will need to be reversed, to go back past blue to yellow.So for this move, we need to energize OUTPUT4 = REVERSE_DIR before energizing OUTPUT3.
 
-Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to acheive the commanded speed.
+Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to achieve the commanded speed.
 
 ## OUTPUT0 - MOTOR_MID_POS 
-This signal energises the 11K3 "Select mid position" relay. It is controlled by LinuxCNC. It has three sets of contacts, one for each gear stage motor.
+This signal energizes the 11K3 "Select mid position" relay. It is controlled by LinuxCNC. It has three sets of contacts, one for each gear stage motor.
 
 ![Wiring Relay 11k3](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition.GIF)
-This relay needs to be energised if the gear shaft move is aiming for a middle position. 
-When you go to a middle position you need to lower the motor speed so it does not overshoot, because it may keep rotating a bit by inertia after being disabled at full speed. This does not seem to be a problem at the "end points", where we assume it reaches mechanical hard-stops which also prevent it from turning further after it is denergised. The motor seed is reduced by inserting a resister in series with the motor. 
+
+This relay needs to be energized if the gear shaft move is aiming for a middle position. 
+When you go to a middle position you need to lower the motor speed so it does not overshoot, because it may keep rotating a bit by inertia after being disabled at full speed. This does not seem to be a problem at the "end points", where we assume it reaches mechanical hard-stops which also prevent it from turning further after it is denergized. The motor speed is reduced by inserting a resister in series with the motor. 
 
 ![Schematic of gear change motor](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition2.GIF)
 
-11K3 is normally closed, so the motor speed reduction variable resister 11R3 is normally bypassed, resulting in full motor speed. For the motor to slow down, 11K3 needs to be energised by LinuxCNC. The speed reduction cam's switch 11S14 provides a parallel bypass path. For current to flow throw the resister, and thus reduce motor speed, both the relay 11k3 has to be energised, as well as the cam  must open switch 11S14.
+11K3 is normally closed, so the motor speed reduction variable resister 11R3 is normally bypassed, resulting in full motor speed. For the motor to slow down, 11K3 needs to be energized by LinuxCNC. The speed reduction cam's switch 11S14 provides a parallel bypass path. For current to flow throw the resister, and thus reduce motor speed, both the relay 11k3 has to be energized, as well as the cam  must open switch 11S14.
 
-While the decelleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
+While the deceleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
 
 
 
