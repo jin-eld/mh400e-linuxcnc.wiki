@@ -56,11 +56,11 @@ For the move from 100 to 125 rpm, again only the input shaft is involved. We mov
 Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to acheive the commanded speed.
 
 ## OUTPUT0 - MOTOR_MID_POS 
-This signal energises the 11K3 "Select mid position" relay. It is controlled by LinuxCNC.
+This signal energises the 11K3 "Select mid position" relay. It is controlled by LinuxCNC. It has three sets of contacts, one for each gear stage motor.
 
 ![Wiring Relay 11k3](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition.GIF)
 This relay needs to be energised if the gear shaft move is aiming for a middle position. 
-When you go to a middle position you need to lower the motor speed so it does not overshoot, because it may keep rotating a bit by inertia after being disabled at full speed. This does not seem to be a problem at the "end points", where we assume it reaches mechanical hard-stops which also prevent it from turning further after it is denergised.
+When you go to a middle position you need to lower the motor speed so it does not overshoot, because it may keep rotating a bit by inertia after being disabled at full speed. This does not seem to be a problem at the "end points", where we assume it reaches mechanical hard-stops which also prevent it from turning further after it is denergised. The motor seed is reduced by inserting a resister in series with the motor. 
 
 ![Schematic of gear change motor](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition2.GIF)
 
