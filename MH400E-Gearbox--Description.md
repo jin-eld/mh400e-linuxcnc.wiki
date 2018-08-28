@@ -56,7 +56,17 @@ For the move from 100 to 125 rpm, again only the input shaft is involved. We mov
 Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to acheive the commanded speed.
 
 ## OUTPUT0 - MOTOR_MID_POS 
-*** Note there is also the OUTPUT0 - MOTOR_MID_POS which has to be commanded under certain conditions, but I still need to research what those conditions were.***
+This signal energises the 11K3 "Select mid position" relay. It is controlled by LinuxCNC.
+
+![Wiring Relay 11k3](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition.GIF)
+This relay needs to be energised if the gear shaft move is aiming for a middle position. 
+When you go to a middle position you need to lower the motor speed so it does not overshoot, because it may keep rotating a bit by inertia after being disabled at full speed. This does not seem to be a problem at the "end points", where we assume it reaches mechanical hard-stops which also prevent it from turning further after it is denergised.
+
+![Schematic of gear change motor](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition2.GIF)
+
+11K3 is normally closed, so the motor speed reduction variable resister 11R3 is normally bypassed, resulting in full motor speed. For the motor to slow down, 11K3 needs to be energised by LinuxCNC. The speed reduction cam's switch 11S14 provides a parallel bypass path. For current to flow throw the resister, and thus reduce motor speed, both the relay 11k3 has to be energised, as well as the cam  must open switch 11S14.
+
+While the decelleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
 
 
 
