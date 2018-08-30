@@ -69,5 +69,8 @@ When you go to a middle position you need to lower the motor speed so it does no
 
 While the deceleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
 
+## Spindle stopped inputs
+The MAHO provides two separate hardware feedback to the control. Spindle_stopped and Spindle_and_motion_stopped are hardware signals controlled by relays. They are input to LinuxCNC on the MESA 7i84 at pins  TB2-4 (Input 19) and TB2-5 (Input 20) in my imlementation. This inputs to LinuxCNC and thus to the gearbox.comp are used as inhibits, to prevent gear change if the spindle is already turning, or the axis's in motion.
+
 
 
