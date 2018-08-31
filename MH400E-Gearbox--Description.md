@@ -72,7 +72,7 @@ When you go to a middle position you need to lower the motor speed so it does no
 While the deceleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
 
 ## Outputs 5 and 6 - Twitching
-During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears. The  twitching is executed thorough Output 5 turning the moain spindle motor slowly CW, and Output 6 slowly CCW. The timing for the twitching relays is as follows:
+During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears. The  twitching is executed through Output 5 turning the main spindle motor slowly CW, and Output 6 slowly CCW. The timing for the twitching relays is as follows:
 [pin Output5, wait 800ms (800 threads) , pin Output5 off, wait 200 ms ( threads), pin Output6, wait 800 ms (threads), pin Output6, wait 200ms ( threads)]
 
 ## Spindle stopped inputs
