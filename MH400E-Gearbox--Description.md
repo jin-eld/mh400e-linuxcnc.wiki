@@ -55,6 +55,8 @@ For the move from 100 to 125 rpm, again only the input shaft is involved. We mov
 
 Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to achieve the commanded speed.
 
+In the case that both Reverse direction and gear shaft motor relays are energised at the same time, but the motor relay closes first, folowed by the reverse relay switching with the EMF already rising, arcing of the relays contacts could occur. To prevent this, a delay of 100ms will be implemented whenever the reverse direction Output4 is energised or deenergised, before energising a gear shift relay (Outputs 1-3).
+
 ## OUTPUT0 - MOTOR_MID_POS 
 This signal energizes the 11K3 "Select mid position" relay. It is controlled by LinuxCNC. It has three sets of contacts, one for each gear stage motor.
 
@@ -68,6 +70,10 @@ When you go to a middle position you need to lower the motor speed so it does no
 11K3 is normally closed, so the motor speed reduction variable resister 11R3 is normally bypassed, resulting in full motor speed. For the motor to slow down, 11K3 needs to be energized by LinuxCNC. The speed reduction cam's switch 11S14 provides a parallel bypass path. For current to flow throw the resister, and thus reduce motor speed, both the relay 11k3 has to be energized, as well as the cam  must open switch 11S14.
 
 While the deceleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
+
+## Outputs 5 and 6 - Twitching
+During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears. The  twitching is executed thorough Output 5 turning the moain spindle motor slowly CW, and Output 6 slowly CCW. The timing for the twitching relays is as follows:
+[pin Output5, wait 800ms (800 threads) , pin Output5 off, wait 200 ms ( threads), pin Output6, wait 800 ms (threads), pin Output6, wait 200ms ( threads)]
 
 ## Spindle stopped inputs
 The MAHO provides two separate hardware feedback to the control. Spindle_stopped and Spindle_and_motion_stopped are hardware signals controlled by relays. They are input to LinuxCNC on the MESA 7i84 at pins  TB2-4 (Input 19) and TB2-5 (Input 20) in my imlementation. This inputs to LinuxCNC and thus to the gearbox.comp are used as inhibits, to prevent gear change if the spindle is already turning, or the axis's in motion.
