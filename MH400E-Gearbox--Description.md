@@ -37,6 +37,20 @@ If spindle speed 0 was commanded, the control would set the gearbox into neutral
 ## LinuxCNC Integration
 This component is called through the machine.HAL entry, and will be run with the Servo thread (1kHz in my implementation).
 
+## OUTPUT0 - MOTOR_MID_POS 
+This signal energizes the 11K3 "Select mid position" relay. It is controlled by LinuxCNC. It has three sets of contacts, one for each gear stage motor.
+
+![Wiring Relay 11k3](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition.GIF)
+
+This relay needs to be energized if the gear shaft move is aiming for a middle position. 
+When you go to a middle position you need to lower the motor speed so it does not overshoot, because it may keep rotating a bit by inertia after being disabled at full speed. This does not seem to be a problem at the "end points", where we assume it reaches mechanical hard-stops which also prevent it from turning further after it is denergized. The motor speed is reduced by inserting a resister in series with the motor. 
+
+![Schematic of gear change motor](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition2.GIF)
+
+11K3 is normally closed, so the motor speed reduction variable resister 11R3 is normally bypassed, resulting in full motor speed. For the motor to slow down, 11K3 needs to be energized by LinuxCNC. The speed reduction cam's switch 11S14 provides a parallel bypass path. For current to flow throw the resister, and thus reduce motor speed, both the relay 11k3 has to be energized, as well as the cam  must open switch 11S14.
+
+While the deceleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
+
 ## OUTPUT4 - REVERSE DIRECTION
 Q:Can I always assume that in relation to where I am now, going into a higher gear is always CW and going into a lower gear is always CCW?
 
@@ -56,20 +70,6 @@ For the move from 100 to 125 rpm, again only the input shaft is involved. We mov
 Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to achieve the commanded speed.
 
 In the case that both Reverse direction and gear shaft motor relays are energised at the same time, but the motor relay closes first, folowed by the reverse relay switching with the EMF already rising, arcing of the relays contacts could occur. To prevent this, a delay of 100ms will be implemented whenever the reverse direction Output4 is energised or deenergised, before energising a gear shift relay (Outputs 1-3).
-
-## OUTPUT0 - MOTOR_MID_POS 
-This signal energizes the 11K3 "Select mid position" relay. It is controlled by LinuxCNC. It has three sets of contacts, one for each gear stage motor.
-
-![Wiring Relay 11k3](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition.GIF)
-
-This relay needs to be energized if the gear shaft move is aiming for a middle position. 
-When you go to a middle position you need to lower the motor speed so it does not overshoot, because it may keep rotating a bit by inertia after being disabled at full speed. This does not seem to be a problem at the "end points", where we assume it reaches mechanical hard-stops which also prevent it from turning further after it is denergized. The motor speed is reduced by inserting a resister in series with the motor. 
-
-![Schematic of gear change motor](https://forum.linuxcnc.org/media/kunena/attachments/2917/Motorrelayselectmidposition2.GIF)
-
-11K3 is normally closed, so the motor speed reduction variable resister 11R3 is normally bypassed, resulting in full motor speed. For the motor to slow down, 11K3 needs to be energized by LinuxCNC. The speed reduction cam's switch 11S14 provides a parallel bypass path. For current to flow throw the resister, and thus reduce motor speed, both the relay 11k3 has to be energized, as well as the cam  must open switch 11S14.
-
-While the deceleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
 
 ## Outputs 5 and 6 - Twitching
 During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears. The  twitching is executed through Output 5 turning the main spindle motor slowly CW, and Output 6 slowly CCW. The timing for the twitching relays is as follows:
