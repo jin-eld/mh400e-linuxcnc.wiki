@@ -71,9 +71,9 @@ Any combination of starting gearbox ratio and commanded ratio needs to be possib
 
 In the case that both Reverse direction and gear shaft motor relays are energised at the same time, but the motor relay closes first, folowed by the reverse relay switching with the EMF already rising, arcing of the relays contacts could occur. To prevent this, a delay of 100ms will be implemented whenever the reverse direction Output4 is energised or deenergised, before energising a gear shift relay (Outputs 1-3).
 
-## Outputs 5 and 6 - Twitching
-During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears. The  twitching is executed through Output 5 turning the main spindle motor slowly CW, and Output 6 slowly CCW. The timing for the twitching relays is as follows:
-[pin Output5, wait 800ms (800 threads) , pin Output5 off, wait 200 ms ( threads), pin Output6, wait 800 ms (threads), pin Output6, wait 200ms ( threads)]
+## Outputs 6 and 7 - Twitching
+During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears. The  twitching is executed through Output 6 turning the main spindle motor slowly CW, and Output 7 slowly CCW. The timing for the twitching relays is as follows:
+[pin Output6, wait 800ms (800 threads) , pin Output6 off, wait 200 ms ( threads), pin Output7, wait 800 ms (threads), pin Output7, wait 200ms ( threads)]
 
 ## Spindle stopped inputs
 The MAHO provides two separate hardware feedback to the control. Spindle_stopped and Spindle_and_motion_stopped are hardware signals controlled by relays. They are input to LinuxCNC on the MESA 7i84 at pins  TB2-4 (Input 19) and TB2-5 (Input 20) in my imlementation. This inputs to LinuxCNC and thus to the gearbox.comp are used as inhibits, to prevent gear change if the spindle is already turning, or the axis's in motion.
