@@ -51,6 +51,15 @@ When you go to a middle position you need to lower the motor speed so it does no
 
 While the deceleration would work mechanically with just the CAM switch, MAHO added the parallel path through relay 11K3 so that a move from LH to RH doesn't have to slow down as it passes the middle position.
 
+## OUTPUT 1 - BACK GEAR  MOTOR
+This output controls the 11K4 relay, which positions the back gear (also know as the reducer or the output stage).
+
+## OUTPUT 2 - MID STAGE  MOTOR
+This output controls the 11K5 relay, which positions the middle stage.
+
+## OUTPUT 3 - INPUT STAGE  MOTOR
+This output controls the 11K6 relay, which positions the input stage.
+
 ## OUTPUT4 - REVERSE DIRECTION
 Q:Can I always assume that in relation to where I am now, going into a higher gear is always CW and going into a lower gear is always CCW?
 
