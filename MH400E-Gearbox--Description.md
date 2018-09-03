@@ -37,6 +37,9 @@ If spindle speed 0 was commanded, the control would set the gearbox into neutral
 ## LinuxCNC Integration
 This component is called through the machine.HAL entry, and will be run with the Servo thread (1kHz in my implementation).
 
+## E-STOP
+If the gearbox.comp encounters a situation which it can not deal with, it will trigger an E-STOP, and deenergise all the gearbox output relays. Since the 24VDC bus (rail 200) which powers the gearbox control system is de-energised in the case of an E-Stop, this software de-energising of the relays is an additional safety measure.
+
 ## OUTPUT0 - MOTOR_MID_POS 
 This signal energizes the 11K3 "Select mid position" relay. It is controlled by LinuxCNC. It has three sets of contacts, one for each gear stage motor.
 
