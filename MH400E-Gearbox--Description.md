@@ -64,13 +64,7 @@ This output controls the 11K5 relay, which positions the middle stage.
 This output controls the 11K6 relay, which positions the input stage.
 
 ## OUTPUT4 - REVERSE DIRECTION
-Q:Can I always assume that in relation to where I am now, going into a higher gear is always CW and going into a lower gear is always CCW?
-
-A: 
-Short answer: No.
-
-Long answer:
-Lets look at the progress through the first three gearbox speeds. At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios:
+At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios:
 ...the input and mid shafts are at the position Blue = Input_Center = 0010, while the reducer or output shaft is in the position Grey = Input_LH + Input_LH_Center = 1001.
 
 When the gear box moves from 80rpm to 100RPM, it only needs to move the input shaft, from BLUE (0010) to the RED= Input_LH + Input_LH_Center= 1001 position. We are defining this as a clockwise (CW) move, as that is what the physical shaft rotation is:
