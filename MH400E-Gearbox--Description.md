@@ -93,5 +93,7 @@ During gear change, the main spindle motor is twitched back and forth. The actua
 ## Spindle stopped inputs
 The MAHO provides a separate hardware feedback to the control. Spindle_stopped is the hardware signal controlled by relays. It is input to LinuxCNC on the MESA 7i84 at pin TB2-4 (Input 19) in my implementation. This input to LinuxCNC and thus to the gearbox.comp isused as an inhibit, to prevent gear change if the spindle is already turning.
 
+## Spindle_at_speed
+Once gearboc.comp has completed the commanded speed change, it will signal this back to LinuxCNC by setting the SPINDLE_AT_SPEED pin high.
 
 
