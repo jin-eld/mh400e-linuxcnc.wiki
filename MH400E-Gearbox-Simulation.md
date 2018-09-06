@@ -4,13 +4,17 @@ The mh400e_gearbox_sim.comp is an attempt to aid development by providing a simu
 
 ## Current State
 
-Currently it is possible to control the status pins on he simulator in the way that they correspond to a certain speed setting. The "real" component polls the status pins and interprets the current gearbox speed.
+Currently the simulator provides all control pins which allow to shift gears, in the UI control pins are identified by square LEDs. Further, it updates the status pins (round LEDs) according to the control pin values. I.e., if a shaft motor is enabled, the status pins of this shaft will change their values depending on the motor direction. So this is already pretty much the behavior that we expect to find on the real hardware.
 
-The "Desired spindle speed" slider on the component side is not yet operational, but ultimately this will be the setting that should trigger a gearchange sequence on the MH400E, taking numerous requirements and constraints into account.
+The UI also provides a user friendly way to select the desired speed via the slider. However, we do not link the slider directly to the gearbox component, because the slider would update the spindle_speed_in_abs pin continuously while being dragged which is not what we want. Therefore it is routed through the sim component along with the "Request gear change" button, which will apply the speed from the slider to the spindle_speed_in_abs of the gearbox component when pressed.
+
+A value change of the spindle_speed_in_abs pin on the gearbox component that is quantized to a gear that differs from the current, will initiate a gear shift. We always complete the shifting operation so that we end up in a defined state, this means that while a gear shift is ongoing, all further changes to spindle_speed_in_abs are ignored.
+
+In the next step the sim component will do some sanity checks, making sure that the "real" comp is not trying to do something that it is not supposed to (for instance activate two shaft motors at once or something similar). Once this is done, we could add some automation code that would go through the gears and use it in combination with the sanity checks to run regression tests.
 
 ## User Interface
 
-A PyVCP based UI is provided, allowing to control both, the simulated and the "real" components. For clarification a blue line splits the simulator side (on the left) and the "real" component side (on the right) in the screenshot.
+A PyVCP based UI is provided, for clarification a blue line splits the simulator side (on the left) and the "real" component side (on the right) in the screenshot.
 
 ![PyVCP simulation UI overview](https://raw.githubusercontent.com/wiki/jin-eld/mh400e-linuxcnc/images/mh400e_sim_ui_overview.png)
 
