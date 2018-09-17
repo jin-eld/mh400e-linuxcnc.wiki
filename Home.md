@@ -8,3 +8,5 @@ The project is almost feature complete, a lot of things work vs the simulator, b
 Facts about the hardware are currently being gathered [here](https://github.com/jin-eld/mh400e-linuxcnc/wiki/MH400E-Gearbox--Description).
 
 We are also working on a [simulation](https://github.com/jin-eld/mh400e-linuxcnc/wiki/MH400E-Gearbox-Simulation) with the goal to aid development tasks.
+
+Here is a summary of the activities we did to [test the component](https://github.com/jin-eld/mh400e-linuxcnc/wiki/MH400E-Gearbox-Component---Testing)
