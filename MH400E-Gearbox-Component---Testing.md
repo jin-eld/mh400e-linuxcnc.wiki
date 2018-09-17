@@ -1,5 +1,5 @@
 ## Introduction
-This lists the activities to test this component. The prerequsite here is having a Linuxcnc set up installed from the liveCD. This is based on debian wheezy / LinuxCNC 2.7.14.
+This lists the activities to test this component. The prerequsite here is having a Linuxcnc set up, in this case it was debian wheezy / LinuxCNC 2.7.14.
 
 ## Running the simulator
 
