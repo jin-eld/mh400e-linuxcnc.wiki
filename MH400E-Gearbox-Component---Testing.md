@@ -80,4 +80,8 @@ Now, once the simulator is running, open a second terminal window and command a 
 
 `halcmd setp mh400e-gearbox.spindle-speed-in-abs 400` The number can be any speed different to the current reported speed.
 
-Now the twitching relays 11K9 and 11K10 should be alternately energised. Once the 1K8 relays is energised, the spindle should alternately rotate slowly CW/CCW for about a second each way.
+Now the twitching relays 11K9 and 11K10 should be alternately energised, so you will hear them clicking.Once that is working, add  `hm2_5i25.0.7i84.0.2.output-05`to the end of the following:
+
+`net set-gear-shift-start mh400e-gearbox.start-gear-shift => mh400e_sim_gui.start-gear-shift mh400e-gearbox-sim.start-gear-shift`
+
+Once the 11K8 relay is energised, the spindle should alternately rotate slowly CW/CCW for about a second each way.
