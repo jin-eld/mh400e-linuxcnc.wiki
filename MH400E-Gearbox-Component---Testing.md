@@ -85,3 +85,4 @@ Now the twitching relays 11K9 and 11K10 should be alternately energised, so you 
 `net set-gear-shift-start mh400e-gearbox.start-gear-shift => mh400e_sim_gui.start-gear-shift mh400e-gearbox-sim.start-gear-shift`
 
 Once the 11K8 relay is energised, the spindle should alternately rotate slowly CW/CCW for about a second each way.
+[Here is a video of the result.](https://youtu.be/-c_rgx7LH3k)
