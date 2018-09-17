@@ -11,9 +11,10 @@ cd .. up to you linuxCNC folder
 
 `sudo halcompile --install mh400e_gearbox_sim.comp`
 
-In a different terminal as normal user you can start it with. You will be using this command a lot.
+In a different terminal as normal user, in that sim folder,  you can start it with the following command. 
 
 `halrun -f mh400e_gearbox_sim.hal`
+You will be using this command a lot.
 
 ## Testing the feedback from the gearbox.
 To test the feedback, we need to connect with the hardware. Since my gearbox interface is on a mesa 7i84, the following is added to the mh400e_gearbox_sim.hal
@@ -29,6 +30,7 @@ the next two lines have to be after `loadrt threads name1=mh400e-sim-thread peri
 `addf hm2_5i25.0.write         mh400e-sim-thread`
 
 The gearbox interface hardware only works with the machine released from E-Stop, so this was also added.
+
 `# --- MACHINE STATE --- `
 
 `#Output MACHINE-IS-ON to latch the 19K1 relay.`
@@ -37,13 +39,11 @@ The gearbox interface hardware only works with the machine released from E-Stop,
 
 `sets machine-is-on true`
 
-Once you start the simulator with `halrun -f mh400e_gearbox_sim.hal`, yuo should hear the 19K1 relay close. when you push you physical start button (SH1) "Hydraulic Start" from MAHO, the machine should release from E-Stop and latch on.
+Once you start the simulator with `halrun -f mh400e_gearbox_sim.hal`, you should hear the 19K1 relay close. When you push your physical start button (SH1) "Hydraulic Start" or whatever you replaced this with, the machine should release from E-Stop and latch on.
 
-On my user interface module I made for my machine, the touchscreen used only has 1024x768 resoution. To be able to see the feedback pins, in the maho_gearbox.xml file I had to comment out  all the control stuff:
+On the user interface module I made for my machine, the touchscreen only has 1024x768 resoution. To be able to see the feedback pins, in the maho_gearbox.xml file I had to comment out  all the control stuff as follows:
 
-in the line above, 
-
-`<labelframe text="Speed Settings">`
+in the line above, `<labelframe text="Speed Settings">`
 add: 
 
 `<!--`
@@ -53,7 +53,7 @@ add:
 
 `-->`
 
-This meant that net lines which include signals created by those parts of the XML also have to be commented out of the mh400e_gearbox_sim.hal file. search for the following and comment out their lines.
+This meant that nets which include signals created by those parts of the XML also have to be commented out of the mh400e_gearbox_sim.hal file. Search for the following and comment out their lines.
 
 `sim-apply-speed`
 
@@ -78,6 +78,6 @@ Twitching will be started when the comp receives a speed different from the curr
 
 Now, once the simulator is running, open a second terminal window and command a different speed with:
 
-`halcmd setp mh400e-gearbox.spindle-speed-in-abs 400`
+`halcmd setp mh400e-gearbox.spindle-speed-in-abs 400` The number can be any speed different to the current reported speed.
 
-The number can be any speed different to the current reported speed
+Now the twitching relays 11K9 and 11K10 should be alternately energised. Once the 1K8 relays is energised, the spindle should alternately rotate slowly CW/CCW for about a second each way.
