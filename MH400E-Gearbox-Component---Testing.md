@@ -78,4 +78,6 @@ Twitching will be started when the comp receives a speed different from the curr
 
 Now, once the simulator is running, open a second terminal window and command a different speed with:
 
-`halcmd setp mh400e-gearbox.spindle-speed-in-abs 400 #The number can be any speed different to the current reported speed`
+`halcmd setp mh400e-gearbox.spindle-speed-in-abs 400 
+
+The number can be any speed different to the current reported speed`
