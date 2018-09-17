@@ -28,9 +28,9 @@ The gearbox interface hardware only works with the machine released from E-Stop,
 net machine-is-on => hm2_5i25.0.7i84.0.2.output-08
 sets machine-is-on true
 
-Once the 
+Once you start the simulator with halrun -f mh400e_gearbox_sim.hal, yuo should hear the 19K1 relay close. when you push you physical start button (SH1) "Hydraulic Start" from MAHO, the machine should release from E-Stop and latch on.
 
-On my user interface module I made for my machine, the touchscreen used only has 1024x768 resoution. to be able to see the feedback pins, in the maho_gearbox.xml file I had to comment out  all the control stuff:
+On my user interface module I made for my machine, the touchscreen used only has 1024x768 resoution. To be able to see the feedback pins, in the maho_gearbox.xml file I had to comment out  all the control stuff:
 
 in the line above, 
 <labelframe text="Speed Settings">
@@ -41,5 +41,10 @@ and after <labelframe text="Gearbox Control Pins">
 add:
 -->
 
-This meant that the 
+This meant that net lines which include signals created by those parts of the XML also have to be commented out of the mh400e_gearbox_sim.hal file. search for the following and comment out their lines.
+sim-apply-speed
+sim-stop-spindle
+sim-slow-motion-mode
+sim-trigger-estop
 
+At this point, when you run the simulator, and release E-stop on the machine, the gui should display the gearbox feedback pin states, and the display the spindle speed, as you manually rotate the gear shifters with an allen key.
