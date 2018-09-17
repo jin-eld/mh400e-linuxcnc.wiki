@@ -29,8 +29,9 @@ the next two lines have to be after `loadrt threads name1=mh400e-sim-thread peri
 `addf hm2_5i25.0.write         mh400e-sim-thread`
 
 The gearbox interface hardware only works with the machine released from E-Stop, so this was also added.
-# --- MACHINE STATE --- 
-#Output MACHINE-IS-ON to latch the 19K1 relay.
+`# --- MACHINE STATE --- `
+
+`#Output MACHINE-IS-ON to latch the 19K1 relay.`
 
 `net machine-is-on => hm2_5i25.0.7i84.0.2.output-08`
 
@@ -63,3 +64,18 @@ This meant that net lines which include signals created by those parts of the XM
 `sim-trigger-estop`
 
 At this point, when you run the simulator, and release E-stop on the machine, the gui should display the gearbox feedback pin states, and the display the spindle speed, as you manually rotate the gear shifters with an allen key.
+
+## Testing the twitching of the main spindle.
+To test this, you need to add the mesa output pins to the nets of the CW and CCW signals. for this the following changes are made to the mh400e_gearbox_sim.hal  file.
+
+`net activate-spindle-twitch-cw mh400e-gearbox.twitch-cw => mh400e_sim_gui.spindle-twitch-cw-in  hm2_5i25.0.7i84.0.0.output-06`
+
+`net activate-spindle-twitch-ccw mh400e-gearbox.twitch-ccw => mh400e_sim_gui.spindle-twitch-ccw-in hm2_5i25.0.7i84.0.0.output-07`
+
+Twitching will be started when the comp receives a speed different from the current gearbox speed. To test this, we comment out the line:
+
+`net link-target-speed mh400e-gearbox-sim.spindle-speed-out-abs => mh400e-gearbox.spindle-speed-in-abs`
+
+Now, once the simulator is running, open a second terminal window and command a different speed with:
+
+`halcmd setp mh400e-gearbox.spindle-speed-in-abs 400 #The number can be any speed different to the current reported speed`
