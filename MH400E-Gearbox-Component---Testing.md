@@ -41,7 +41,7 @@ The gearbox interface hardware only works with the machine released from E-Stop,
 
 Once you start the simulator with `halrun -f mh400e_gearbox_sim.hal`, you should hear the 19K1 relay close. When you push your physical start button (SH1) "Hydraulic Start" or whatever you replaced this with, the machine should release from E-Stop and latch on.
 
-On the user interface module I made for my machine, the touchscreen only has 1024x768 resoution. To be able to see the feedback pins, in the maho_gearbox.xml file I had to comment out  all the control stuff as follows:
+On the user interface module I made for my machine, the touchscreen only has 1024x768 resolution. To be able to see the feedback pins, in the maho_gearbox.xml file I had to comment out  all the control stuff as follows:
 
 in the line above, `<labelframe text="Speed Settings">`
 add: 
@@ -86,3 +86,9 @@ Now the twitching relays 11K9 and 11K10 should be alternately energised, so you 
 
 Once the 11K8 relay is energised, the spindle should alternately rotate slowly CW/CCW for about a second each way.
 [Here is a video of the result.](https://youtu.be/-c_rgx7LH3k)
+
+## Testing the gear changes
+For the next step, you need to add the gearbox control relay pins to the net in the HAL.Initially the gearbox shifters were each set to their mid (blue) positions, except the back gear was set to silver (low gear). That is 80rpm. To check whether the rotational sense was correct, the speed command `halcmd setp mh400e-gearbox.spindle-speed-in-abs 100` was given, which should move the input shaft CW to the red position. On our first attempt this was backwards, so the direction in the comp had to be reversed, and recompiled.
+
+After that, the system followed seed commands perfectly.
+[Video of the LinuxCNC gearbox.comp changing gears](https://youtu.be/2gnshhzU7eI)
