@@ -90,5 +90,5 @@ Once the 11K8 relay is energised, the spindle should alternately rotate slowly C
 ## Testing the gear changes
 For the next step, you need to add the gearbox control relay pins to the net in the HAL.Initially the gearbox shifters were each set to their mid (blue) positions, except the back gear was set to silver (low gear). That is 80rpm. To check whether the rotational sense was correct, the speed command `halcmd setp mh400e-gearbox.spindle-speed-in-abs 100` was given, which should move the input shaft CW to the red position. On our first attempt this was backwards, so the direction in the comp had to be reversed, and recompiled.
 
-After that, the system followed seed commands perfectly.
+After that, the system followed speed commands perfectly.
 [Video of the LinuxCNC gearbox.comp changing gears](https://youtu.be/2gnshhzU7eI)
