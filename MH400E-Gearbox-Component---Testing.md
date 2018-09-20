@@ -16,6 +16,10 @@ In a different terminal as normal user, in that sim folder,  you can start it wi
 `halrun -f mh400e_gearbox_sim.hal`
 You will be using this command a lot.
 
+If you shut down your system, when you restart it, you will need to run the following in the /linuxcnc directory before starting the sim again.
+
+`source scripts/rip-environment`
+
 ## Testing the feedback from the gearbox.
 To test the feedback, we need to connect with the hardware. Since my gearbox interface is on a mesa 7i84, the following is added to the mh400e_gearbox_sim.hal
 
