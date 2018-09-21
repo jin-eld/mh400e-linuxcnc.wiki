@@ -9,8 +9,8 @@ There are eighteen speeds, set through a three speed input shifter, a three spee
 
 ![The gear shifters](https://forum.linuxcnc.org/media/kunena/attachments/2917/P9090003.JPG)
 MAHO color coded the gear positions. 
-- On the Input and Mid stages, the mid position  is blue. The fully clockwise position, which MAHO called left hand, is red, while the fully counterclockwise or RH  position is yellow.
-- On the Reducer/backgear stage, the CW or LH position is grey, while the counter clockwise or RH position is green. There is also a neutral position, which is marked in blue. 
+- On the Input and Mid stages, the mid position  is blue. The fully counter clockwise (CCW) position, which MAHO called left hand, is red, while the fully clockwise (CW) or RH  position is yellow.
+- On the Reducer/backgear stage, the CCW or LH position is grey, while the CW or RH position is green. There is also a neutral position, which is marked in blue. 
 This color scheme is also used to make the feedback switch logic chart below more legible.
 
 ![Gear schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400ESpindlespeeds.gif)
@@ -38,7 +38,7 @@ The signal path is as follows:
 
 
 ## The existing Phillips 432 implementation
-The Phillips 432 NC controller was built with various processors, the cheapest and weakest of which was an Intel 8088. This is what powered mine. As such the Phillips 432 would fault out if the G Code file included a spindle speed which was not supported. Give the vastly improved processing power of any machine running LinuxCNC, this limitation is not necessary.
+The Phillips 432 NC controller was built with various processors, the cheapest and weakest of which was an Intel 8088. This is what powered mine. As such, the Phillips 432 would fault out if the G Code file included a spindle speed which was not supported. Give the vastly improved processing power of any machine running LinuxCNC, this limitation is not necessary.
 
 In this comp, all speeds below 80rpm (except zero, see below) will be interpreted as 80rpm. All speed between 80 and 4000 will be mapped to the nearest available gearbox speed, and any speed >4000 will be set as 4000rpm.
 
@@ -80,14 +80,17 @@ This output controls the 11K5 relay, which positions the middle stage.
 This output controls the 11K6 relay, which positions the input stage.
 
 ## OUTPUT4 - REVERSE DIRECTION
-At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios:
-...the input and mid shafts are at the position Blue = Input_Center = 0010, while the reducer or output shaft is in the position Grey = Input_LH + Input_LH_Center = 1001.
+At the lowest speed (80rpm) the gear shafts are each in the lowest gear ratios.
 
-When the gear box moves from 80rpm to 100RPM, it only needs to move the input shaft, from BLUE (0010) to the RED= Input_LH + Input_LH_Center= 1001 position. We are defining this as a clockwise (CW) move, as that is what the physical shaft rotation is:
+The input and mid shafts are at the position Blue = Input_Center = 0010, while the reducer or output shaft is in the position Grey = Input_LH + Input_LH_Center = 1001.
+
+For the move from 80 to 125 rpm, only the input shaft is involved. We move from Blue = Input_Center = 0010, to YELLOW = Input_RH = 0100,  We have defined this as a clockwise (CW move)
+
+When the gear box moves from 80 rpm to 100RPM, it again only needs to move the input shaft, from BLUE (0010) to the RED= Input_LH + Input_LH_Center= 1001 position. We are defining this as a counter clockwise (CCW) move. So for this move, we need to energize OUTPUT4 = REVERSE_DIR before energizing OUTPUT3.
+
 ![Use of Output 4](https://forum.linuxcnc.org/media/kunena/attachments/2917/Output4logic.jpg)
-Note: in case this assumption is backwards, please comment this clockwise/ counterclockwise (CW/CCW) well in the code, so it will be easy to reverse if the assumption is wrong. 
 
-For the move from 100 to 125 rpm, again only the input shaft is involved. We move from RED= Input_LH + Input_LH_Center= 1001, to YELLOW = Input_RH = 0100, so the direction of rotation will need to be reversed, to go back past blue to yellow.So for this move, we need to energize OUTPUT4 = REVERSE_DIR before energizing OUTPUT3.
+
 
 Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to achieve the commanded speed.
 
