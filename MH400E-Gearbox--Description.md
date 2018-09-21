@@ -36,9 +36,10 @@ In this comp, all speeds below 80rpm (except zero, see below) will be interprete
 In the Phillips 432 if the spindle speed = 0 was commanded, the control would set the gearbox into neutral. This is a useful safety feature if static tooling such as a touch probe is fitted in the spindle, and will be retained in this comp. 
 
 ## LinuxCNC Integration
-This component is called through the [machine].HAL entries as follows, and will be run with the Servo thread (1kHz in my implementation).
+This component is called through the [machine].hal entries as follows, and will be run with the Servo thread (1kHz in my implementation).
 
 `loadrt mh400e_gearbox`
+
 `addf mh400e-gearbox servo-thread`
 
 Note: hyphens can not be used in file names, but the halcompiler converts underscores to hyphens, hence the different syntax in the two lines of the .hal file.
