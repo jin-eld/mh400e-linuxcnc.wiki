@@ -21,9 +21,9 @@ A total of 8 relays are involved in actuating the shifter motors,
 ![Feedback logic diagram](https://forum.linuxcnc.org/media/kunena/attachments/2917/Gearboxcontrolchangepositions.gif)
 ![Feeedback schematic](https://forum.linuxcnc.org/media/kunena/attachments/2917/MAHO400EGearboxfeedbackswitches.gif)
 The mechanical and electrical function of all three shifters is the same. During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears .  Links (LH), Rechts (RH) , Mitte (Mid),  Links vorabschaltung (LH Premature stop) and Links-Mitte (LH-MID)  are the five cams of on transmission stage . 
-Links-Mitte (LH-MID)  is to tell the controller to go right or left to get to the middle gear. This is the switch which if you start in wrong direction the motor does not have enough power to lock the gear in. Also it is important for the timing that the gear motor starts with the right direction from the main spindle turning. 
+Links-Mitte (LH-MID)  is to tell the controller whether to go right or left to get to the middle gear. This is the switch which if you start in wrong direction the motor does not have enough power to lock the gear in. It is important for the timing that the gear motor starts with the right direction from the main spindle turning. 
 
-Note: Links vorabschaltung (LH Premature stop) is to slow down the motor when close to the middle gear so is not overshoot, it only works if 11k3 is enabled, so if we want to go to the middle gear we must enable the 11k3 to slow down the motor right before reaching the middle. This switch is not input into the LinuxCNC controller. 
+Note: Links vorabschaltung (LH Premature stop) is to slow down the motor when close to the middle gear so that is does not overshoot. It only works if the relay 11k3 is enabled, so if we want to go to the middle gear we must enable the 11k3 to slow down the motor right before reaching the middle. This LH Premature stop switch is not input into the LinuxCNC controller, it operates in the electrical circuit to switch the applicable motors variable resister into the circuit. The resister is mountd at the top of the 28A1 relay board. 
 
 
 ## The existing Phillips 432 implementation
