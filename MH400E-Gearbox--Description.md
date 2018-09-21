@@ -1,6 +1,8 @@
 ## MH400E Gearbox:
 There are eighteen speeds, set through a three speed input shifter, a three speed mid shifter and a two speed back gear.
 
+[This video is of a Deckel FP gearbox, but the mechanic arrangment is similar to the MAHO.](https://www.youtube.com/watch?time_continue=1&v=hNaENArN_JA)
+
 [Here is a video demonstrating the gearchange from 80 to 4000rpm](https://youtu.be/zk7aIwUx-aI)
 
 [And a second video showing it stepping through all the gear ratios.](https://youtu.be/FnpPUbspe24)
