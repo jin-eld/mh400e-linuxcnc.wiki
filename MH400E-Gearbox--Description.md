@@ -31,7 +31,7 @@ Note: Links vorabschaltung (LH Premature stop) is to slow down the motor when cl
 
 The interface between the MAHO 28A1 relay board and LinuxCNC is through a MESA 7i84 card. All of the gearbox control interface is on the connector row TB3, except the E-Stop and Machine-is-on signals which were implemented on TB2.
 
-![Connection of MAHO 28A1 to Mesa 7i84](https://forum.linuxcnc.org/media/kunena/attachments/2917/PB140064.JPG)
+![Connection of MAHO 28A1 to Mesa 7i84](https://forum.linuxcnc.org/media/kunena/attachments/2917/PB140063.JPG)
 
 The signal path is as follows:
 ![MAHO MH400 E Gearbox control signal path table](https://forum.linuxcnc.org/media/kunena/attachments/2917/7i84_TB3_Pin_allocation_rev_02.GIF)
