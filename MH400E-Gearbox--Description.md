@@ -25,7 +25,15 @@ A total of 8 relays are involved in actuating the shifter motors,
 The mechanical and electrical function of all three shifters is the same. During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears .  Links (LH), Rechts (RH) , Mitte (Mid),  Links vorabschaltung (LH Premature stop) and Links-Mitte (LH-MID)  are the five cams of on transmission stage . 
 Links-Mitte (LH-MID)  is to tell the controller whether to go right or left to get to the middle gear. This is the switch which if you start in wrong direction the motor does not have enough power to lock the gear in. It is important for the timing that the gear motor starts with the right direction from the main spindle turning. 
 
-Note: Links vorabschaltung (LH Premature stop) is to slow down the motor when close to the middle gear so that is does not overshoot. It only works if the relay 11k3 is enabled, so if we want to go to the middle gear we must enable the 11k3 to slow down the motor right before reaching the middle. This LH Premature stop switch is not input into the LinuxCNC controller, it operates in the electrical circuit to switch the applicable motors variable resister into the circuit. The resister is mountd at the top of the 28A1 relay board. 
+Note: Links vorabschaltung (LH Premature stop) is to slow down the motor when close to the middle gear so that is does not overshoot. It only works if the relay 11k3 is enabled, so if we want to go to the middle gear we must enable the 11k3 to slow down the motor right before reaching the middle. This LH Premature stop switch is not input into the LinuxCNC controller, it operates in the electrical circuit to switch the applicable motors variable resister into the circuit. Each motors resister is mounted at the top of the 28A1 relay board. 
+
+![The relay board 28A1 in the door of the MAHO control cabinet](https://forum.linuxcnc.org/media/kunena/attachments/2917/PB140064.JPG)
+
+The interface between the MAHO 28A1 relay board and LinuxCNC is through a MESA 7i84 card. All of the gearbox control interface is on the connector row TB3, except the E-Stop and Machine-is-on signals which were implemented on TB2.
+![https://forum.linuxcnc.org/media/kunena/attachments/2917/PB140063.JPG](Connection of MAHO 28A1 to Mesa 7i84)
+
+The signal path is as follows:
+![MAHO MH400 E Gearbox control signal path table](https://forum.linuxcnc.org/media/kunena/attachments/2917/7i84_TB3_Pin_allocation_rev_02.GIF)
 
 
 ## The existing Phillips 432 implementation
