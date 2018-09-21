@@ -88,9 +88,7 @@ For the move from 80 to 125 rpm, only the input shaft is involved. We move from 
 
 When the gear box moves from 80 rpm to 100RPM, it again only needs to move the input shaft, from BLUE (0010) to the RED= Input_LH + Input_LH_Center= 1001 position. We are defining this as a counter clockwise (CCW) move. So for this move, we need to energize OUTPUT4 = REVERSE_DIR before energizing OUTPUT3.
 
-![Use of Output 4](https://forum.linuxcnc.org/media/kunena/attachments/2917/Output4logic.jpg)
-
-
+![CW/CCW definition](https://forum.linuxcnc.org/media/kunena/attachments/2917/Output4logic_2018-09-21.jpg)
 
 Any combination of starting gearbox ratio and commanded ratio needs to be possible, so the COMP needs to be able to work out from any starting position, which shaft needs to turn in which direction to achieve the commanded speed.
 
