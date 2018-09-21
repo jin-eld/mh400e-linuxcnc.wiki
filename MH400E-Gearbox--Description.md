@@ -92,7 +92,7 @@ During gear change, the main spindle motor is twitched back and forth. The actua
 [pin Output6, wait 800ms (800 threads) , pin Output6 off, wait 200 ms ( threads), pin Output7, wait 800 ms (threads), pin Output7, wait 200ms ( threads)]
 
 ## Spindle stopped inputs
-The MAHO provides a separate hardware feedback to the control. Spindle_stopped is the hardware signal controlled by relays. It is input to LinuxCNC on the MESA 7i84 at pin TB2-4 (Input 19) in my implementation. This input to LinuxCNC and thus to the gearbox.comp isused as an inhibit, to prevent gear change if the spindle is already turning.
+The MAHO provides a separate hardware feedback to the control. Spindle_stopped is the hardware signal controlled by relays. It is input to LinuxCNC on the MESA 7i84 at pin TB2-4 (Input 19) in my implementation. This input to LinuxCNC and thus to the gearbox.comp is used as an inhibit, to prevent gear change if the spindle is already turning.
 
 ## Spindle_at_speed
 LinuxCNC has the standard pin motion.spindle−at−speed IN BIT. 
