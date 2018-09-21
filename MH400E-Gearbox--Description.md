@@ -85,7 +85,7 @@ Any combination of starting gearbox ratio and commanded ratio needs to be possib
 In the case that both Reverse direction and gear shaft motor relays are energised at the same time, but the motor relay closes first, folowed by the reverse relay switching with the EMF already rising, arcing of the relays contacts could occur. To prevent this, a delay of 100ms will be implemented whenever the reverse direction Output4 is energised or deenergised, before energising a gear shift relay (Outputs 1-3).
 
 ## Output 5 - Gear change start
-Output 5 controls the relay 11K8. This pin needs to be energised at the start of a gear change sequence, nd deactivated once the target gear ratio has been achieved.
+Output 5 controls the relay 11K8. This pin needs to be energised at the start of a gear change sequence, and deactivated once the target gear ratio has been achieved.
 
 ## Outputs 6 and 7 - Twitching
 During gear change, the main spindle motor is twitched back and forth. The actuation of the shifters has to be done sequentially, otherwise if one stage is between gears, then for the other stages the twitching will not assist meshing the gears. The  twitching is executed through Output 6 turning the main spindle motor slowly CW, and Output 7 slowly CCW. The timing for the twitching relays is as follows:
